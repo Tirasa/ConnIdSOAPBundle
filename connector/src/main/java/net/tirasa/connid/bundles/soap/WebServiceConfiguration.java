@@ -15,7 +15,7 @@
  */
 package net.tirasa.connid.bundles.soap;
 
-import java.net.URL;
+import java.net.URI;
 import org.identityconnectors.framework.spi.AbstractConfiguration;
 import org.identityconnectors.framework.spi.ConfigurationProperty;
 import org.identityconnectors.common.StringUtil;
@@ -150,9 +150,8 @@ public class WebServiceConfiguration extends AbstractConfiguration {
         }
 
         try {
-            // Check if the specified endpoint is a well-formed URL
-            final URL endpointURL = new URL(endpoint);
-            endpointURL.toURI();
+            // Check if the specified endpoint is a well-formed URI
+            URI.create(endpoint);
         } catch (Exception e) {
             throw new IllegalArgumentException("The specified endpoint is not a valid URL.");
         }

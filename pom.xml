@@ -23,7 +23,7 @@
   <parent>
     <groupId>net.tirasa.connid</groupId>
     <artifactId>connid</artifactId>
-    <version>1.6.1.1</version>
+    <version>1.6.2.0</version>
   </parent>
 
   <groupId>net.tirasa.connid.bundles.soap</groupId>
@@ -63,10 +63,10 @@
   </ciManagement>
 
   <properties>
-    <connid.version>1.6.1.1</connid.version>
+    <connid.version>1.6.2.0</connid.version>
 
     <cxf.version>4.2.5</cxf.version>
-    <spring.version>6.2.19</spring.version>
+    <spring.version>7.0.9</spring.version>
 
     <hsqldb.version>2.7.4</hsqldb.version>
     <dbunit.version>3.5.3</dbunit.version>
