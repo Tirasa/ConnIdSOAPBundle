@@ -618,12 +618,12 @@ public class ProvisioningImpl implements Provisioning {
     private Connection connect()
             throws SQLException {
 
-        if (DefaultContentLoader.localDataSource == null) {
+        if (DefaultContentLoader.getLocalDataSource() == null) {
             LOG.error("Data Source is null");
             return null;
         }
 
-        final Connection conn = DataSourceUtils.getConnection(DefaultContentLoader.localDataSource);
+        final Connection conn = DataSourceUtils.getConnection(DefaultContentLoader.getLocalDataSource());
         if (conn == null) {
             LOG.error("Connection is null");
         }
@@ -639,6 +639,6 @@ public class ProvisioningImpl implements Provisioning {
     private void close(final Connection conn)
             throws SQLException {
 
-        DataSourceUtils.releaseConnection(conn, DefaultContentLoader.localDataSource);
+        DataSourceUtils.releaseConnection(conn, DefaultContentLoader.getLocalDataSource());
     }
 }

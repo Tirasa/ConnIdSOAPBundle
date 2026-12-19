@@ -46,9 +46,13 @@ public class DefaultContentLoader implements ServletContextListener {
 
     private static final Logger LOG = LoggerFactory.getLogger(DefaultContentLoader.class);
 
-    private final String DBSCHEMA = "/schema.sql";
+    private static final String DB_SCHEMA = "/schema.sql";
 
-    public static DataSource localDataSource = null;
+    private static DataSource LOCAL_DATA_SOURCE;
+
+    public static DataSource getLocalDataSource() {
+        return LOCAL_DATA_SOURCE;
+    }
 
     @Override
     public void contextInitialized(final ServletContextEvent sce) {
@@ -61,7 +65,7 @@ public class DefaultContentLoader implements ServletContextListener {
         }
 
         final DataSource dataSource = springContext.getBean(DataSource.class);
-        localDataSource = dataSource;
+        LOCAL_DATA_SOURCE = dataSource;
 
         final DefaultDataTypeFactory dbUnitDataTypeFactory =
                 (DefaultDataTypeFactory) springContext.getBean("dbUnitDataTypeFactory");
@@ -71,7 +75,7 @@ public class DefaultContentLoader implements ServletContextListener {
         // create schema
         final StringBuilder statement = new StringBuilder();
 
-        final InputStream dbschema = DefaultContentLoader.class.getResourceAsStream(DBSCHEMA);
+        final InputStream dbschema = DefaultContentLoader.class.getResourceAsStream(DB_SCHEMA);
 
         final BufferedReader buff = new BufferedReader(new InputStreamReader(dbschema));
 
@@ -83,7 +87,7 @@ public class DefaultContentLoader implements ServletContextListener {
                 }
             }
         } catch (IOException e) {
-            LOG.error("Error reading file " + DBSCHEMA, e);
+            LOG.error("Error reading file " + DB_SCHEMA, e);
             return;
         }
 

@@ -30,7 +30,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Set;
+import net.tirasa.connid.bundles.soap.WebServiceConnector;
+import net.tirasa.connid.bundles.soap.provisioning.interfaces.Provisioning;
 import org.identityconnectors.common.IOUtil;
+import org.identityconnectors.common.logging.Log;
 import org.identityconnectors.common.security.GuardedString;
 import org.identityconnectors.framework.api.APIConfiguration;
 import org.identityconnectors.framework.api.ConfigurationProperties;
@@ -55,9 +58,6 @@ import org.identityconnectors.framework.common.objects.Schema;
 import org.identityconnectors.framework.common.objects.Uid;
 import org.identityconnectors.framework.common.objects.filter.Filter;
 import org.identityconnectors.framework.common.objects.filter.FilterBuilder;
-import net.tirasa.connid.bundles.soap.WebServiceConnector;
-import net.tirasa.connid.bundles.soap.provisioning.interfaces.Provisioning;
-import org.identityconnectors.common.logging.Log;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -67,7 +67,7 @@ public class SOAPTestITCase {
 
     private static final String TESTUSER = "TESTUSER";
 
-    private static final String ENDPOINT_PREFIX = "http://localhost:8888/wssample/services";
+    private static final String ENDPOINT_PREFIX = "http://localhost:8889/wssample/services";
 
     private static final String SERVICE = "/provisioning";
 

@@ -19,7 +19,7 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
-public class WSAttribute extends AbstractData{
+public class WSAttribute extends AbstractData {
 
     private static final long serialVersionUID = 8683029515931675933L;
 
@@ -108,8 +108,9 @@ public class WSAttribute extends AbstractData{
 
     public void setKey(final boolean key) {
         this.key = key;
-        if(key)
+        if (key) {
             this.nullable = false;
+        }
     }
 
     public boolean isNullable() {

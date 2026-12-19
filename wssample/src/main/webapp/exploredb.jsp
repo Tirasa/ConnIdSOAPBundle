@@ -78,7 +78,7 @@
     <body>
         <%
                     Connection conn = DataSourceUtils.getConnection(
-                            DefaultContentLoader.localDataSource);
+                            DefaultContentLoader.getLocalDataSource());
 
         %>
         <h2><a href="?reset=true">DB RESET</a></h2>

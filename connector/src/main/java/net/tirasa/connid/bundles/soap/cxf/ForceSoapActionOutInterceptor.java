@@ -18,7 +18,6 @@ package net.tirasa.connid.bundles.soap.cxf;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-
 import org.apache.cxf.binding.soap.Soap11;
 import org.apache.cxf.binding.soap.Soap12;
 import org.apache.cxf.binding.soap.SoapBindingConstants;
@@ -38,14 +37,14 @@ import org.identityconnectors.common.StringUtil;
  */
 public class ForceSoapActionOutInterceptor extends AbstractSoapInterceptor {
 
-    private final String SOAPActionUriPrefix;
+    private final String soapActionUriPrefix;
 
-    public ForceSoapActionOutInterceptor(final String SOAPActionUriPrefix) {
+    public ForceSoapActionOutInterceptor(final String soapActionUriPrefix) {
         super(Phase.POST_LOGICAL);
 
-        this.SOAPActionUriPrefix = SOAPActionUriPrefix == null
+        this.soapActionUriPrefix = soapActionUriPrefix == null
                 ? null
-                : (SOAPActionUriPrefix.endsWith("/") ? SOAPActionUriPrefix : SOAPActionUriPrefix + "/");
+                : (soapActionUriPrefix.endsWith("/") ? soapActionUriPrefix : soapActionUriPrefix + "/");
     }
 
     /**
@@ -109,8 +108,8 @@ public class ForceSoapActionOutInterceptor extends AbstractSoapInterceptor {
 
                 final SoapOperationInfo soi = boi.getExtensor(SoapOperationInfo.class);
 
-                action = soi == null || StringUtil.isBlank(soi.getAction()) || StringUtil.isBlank(SOAPActionUriPrefix)
-                        ? "\"\"" : (SOAPActionUriPrefix + soi.getAction());
+                action = soi == null || StringUtil.isBlank(soi.getAction()) || StringUtil.isBlank(soapActionUriPrefix)
+                        ? "\"\"" : (soapActionUriPrefix + soi.getAction());
             }
         }
 

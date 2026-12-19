@@ -15,6 +15,8 @@
  */
 package net.tirasa.connid.bundles.soap;
 
+import net.tirasa.connid.bundles.soap.cxf.ForceSoapActionOutInterceptor;
+import net.tirasa.connid.bundles.soap.provisioning.interfaces.Provisioning;
 import org.apache.cxf.Bus;
 import org.apache.cxf.BusFactory;
 import org.apache.cxf.endpoint.Client;
@@ -22,8 +24,6 @@ import org.apache.cxf.frontend.ClientProxy;
 import org.apache.cxf.jaxws.JaxWsProxyFactoryBean;
 import org.apache.cxf.transport.http.HTTPConduit;
 import org.apache.cxf.transports.http.configuration.HTTPClientPolicy;
-import net.tirasa.connid.bundles.soap.cxf.ForceSoapActionOutInterceptor;
-import net.tirasa.connid.bundles.soap.provisioning.interfaces.Provisioning;
 import org.identityconnectors.common.logging.Log;
 
 public class WebServiceConnection {
@@ -35,14 +35,14 @@ public class WebServiceConnection {
 
     private static final String SUCCESS = "OK";
 
-    private static Bus bus = null;
+    private static Bus BUS = null;
 
     public static void shutdownBus() {
         synchronized (LOG) {
-            if (bus != null) {
-                bus.shutdown(true);
-                BusFactory.clearDefaultBusForAnyThread(bus);
-                bus = null;
+            if (BUS != null) {
+                BUS.shutdown(true);
+                BusFactory.clearDefaultBusForAnyThread(BUS);
+                BUS = null;
             }
         }
     }
@@ -72,15 +72,15 @@ public class WebServiceConnection {
         }
 
         synchronized (LOG) {
-            if (bus == null) {
-                bus = BusFactory.newInstance().createBus();
-                BusFactory.setDefaultBus(bus);
-                BusFactory.setThreadDefaultBus(bus);
+            if (BUS == null) {
+                BUS = BusFactory.newInstance().createBus();
+                BusFactory.setDefaultBus(BUS);
+                BusFactory.setThreadDefaultBus(BUS);
             }
         }
 
         JaxWsProxyFactoryBean factory = new JaxWsProxyFactoryBean();
-        factory.setBus(bus);
+        factory.setBus(BUS);
         factory.setServiceClass(serviceClass);
         factory.setAddress(configuration.getEndpoint());
 

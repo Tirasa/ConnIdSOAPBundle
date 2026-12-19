@@ -16,9 +16,9 @@
 package net.tirasa.connid.bundles.soap;
 
 import java.net.URI;
+import org.identityconnectors.common.StringUtil;
 import org.identityconnectors.framework.spi.AbstractConfiguration;
 import org.identityconnectors.framework.spi.ConfigurationProperty;
-import org.identityconnectors.common.StringUtil;
 
 /**
  * Extends the {@link AbstractConfiguration} class to provide all the necessary parameters to initialize the WebService

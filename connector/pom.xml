@@ -45,6 +45,15 @@
       <artifactId>cxf-rt-transports-http</artifactId>
     </dependency>
 
+    <!-- Ensures the WAR is packaged before integration tests start Jetty -->
+    <dependency>
+      <groupId>net.tirasa.connid.bundles.soap</groupId>
+      <artifactId>wssample</artifactId>
+      <version>${project.version}</version>
+      <type>war</type>
+      <scope>test</scope>
+    </dependency>
+
     <dependency>
       <groupId>net.tirasa.connid</groupId>
       <artifactId>connector-framework-internal</artifactId>
@@ -157,10 +166,10 @@
         <configuration>
           <supportedPackagings>jar</supportedPackagings>
           <stopKey>foo</stopKey>
-          <stopPort>9999</stopPort>
+          <stopPort>9998</stopPort>
 
           <httpConnector>
-            <port>8888</port>
+            <port>8889</port>
           </httpConnector>
 
           <webApp>
